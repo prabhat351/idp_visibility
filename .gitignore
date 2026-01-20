@@ -1,0 +1,38 @@
+# Python virtual env
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs & outputs
+logs/
+classified_output/
+
+# Training data & large artifacts
+Training_Data/
+train/
+models/
+NT/
+T_idp/
+Testing/
+
+# Config secrets
+.env
+config.yaml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
