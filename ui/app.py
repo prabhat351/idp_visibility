@@ -2,7 +2,7 @@
 Streamlit Web Interface for Smart Document Classifier
 Run with: streamlit run ui/app.py
 """
-
+''
 import os
 import sys
 import json
@@ -105,13 +105,27 @@ def show_training_page():
             status.text("Training complete!")
             
             st.success("✓ Training completed!")
-            
+
             col1, col2, col3 = st.columns(3)
             col1.metric("Best Val Accuracy", f"{results['best_val_accuracy']:.2%}")
             col2.metric("Test Accuracy", f"{results['test_results']['accuracy']:.2%}")
             col3.metric("Test F1 Score", f"{results['test_results']['f1']:.2%}")
-            
+
             st.info(f"Model saved to: {model_dir}")
+
+            # Display training visualizations
+            viz_dir = Path(model_dir) / "visualizations"
+            chart_files = [
+                ("Training History", viz_dir / "training_history.png"),
+                ("Confusion Matrix", viz_dir / "confusion_matrix.png"),
+                ("Learning Rate Schedule", viz_dir / "learning_rate.png"),
+            ]
+            available_charts = [(name, path) for name, path in chart_files if path.exists()]
+            if available_charts:
+                st.markdown("### 📊 Training Visualizations")
+                for name, path in available_charts:
+                    st.markdown(f"**{name}**")
+                    st.image(str(path), use_container_width=True)
             
         except Exception as e:
             st.error(f"Training failed: {e}")

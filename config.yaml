@@ -1,0 +1,254 @@
+# # Smart Document Classifier Configuration
+
+# # PDF Processing
+# pdf:
+#   max_pages: 50
+#   max_chars: 100000
+#   ocr:
+#     enabled: true
+#     language: eng
+#     dpi: 200
+#     # Windows users: uncomment and set your paths
+#     # tesseract_path: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+#     # poppler_path: "C:\\poppler\\Library\\bin"
+
+# # Text Preprocessing
+# preprocessing:
+#   lowercase: true
+#   remove_numbers: false
+#   remove_punctuation: true
+#   remove_stopwords: true
+#   lemmatize: true
+#   stem: false
+#   min_token_length: 2
+#   max_token_length: 50
+#   preserve_legal_terms: true
+
+# # Embeddings
+# embeddings:
+#   dimension: 300
+#   max_vocab_size: 50000
+#   min_frequency: 1
+#   max_sequence_length: 512
+
+# # Model Architecture
+# model:
+#   embedding_dim: 300
+#   cnn:
+#     num_filters: 128
+#     kernel_sizes: [2, 3, 4, 5]
+#   rnn:
+#     type: gru
+#     hidden_size: 128
+#     num_layers: 1
+#   attention:
+#     enabled: true
+#     heads: 4
+#   classifier:
+#     hidden_dims: [256, 128]
+#     dropout: 0.5
+
+# # Training
+# training:
+#   epochs: 50
+#   batch_size: 8
+#   learning_rate: 0.001
+#   weight_decay: 0.0001
+#   validation_split: 0.15
+#   test_split: 0.15
+#   min_seq_length: 10
+#   early_stopping:
+#     enabled: true
+#     patience: 10
+#     min_delta: 0.001
+
+# # Augmentation
+# augmentation:
+#   enabled: false
+# config.yaml - Updated with multimodal settings
+
+# config.yaml - Updated with multimodal settings
+
+# Existing settings...
+# config.yaml - COMPLETE UPDATED VERSION
+
+# =============================================================================
+# PDF Processing
+# =============================================================================
+pdf:
+  max_pages: 50
+  max_chars: 100000
+  max_file_size_mb: 100
+  ocr:
+    enabled: true
+    language: eng
+    dpi: 200
+    # Paths are now loaded from environment variables:
+    TESSERACT_PATH: Optional[str] = r"C:\Users\prabhat.rai\AppData\Local\Programs\Tesseract-OCR\tesseract.exe"
+    POPPLER_PATH: Optional[str] = r"C:\Users\prabhat.rai\Downloads\Release-24.08.0-0 2 (1)\poppler-24.08.0\Library\bin"
+
+# =============================================================================
+# Text Preprocessing
+# =============================================================================
+preprocessing:
+  lowercase: true
+  remove_numbers: false
+  remove_punctuation: true
+  remove_stopwords: true
+  lemmatize: true
+  stem: false
+  min_token_length: 2
+  max_token_length: 50
+  preserve_legal_terms: true
+
+# =============================================================================
+# Embeddings
+# =============================================================================
+embeddings:
+  dimension: 300
+  max_vocab_size: 50000
+  min_frequency: 2
+  max_sequence_length: 512
+  pretrained: null              # Set path for GloVe/FastText if available
+  pretrained_format: glove      # glove, word2vec, fasttext
+
+# =============================================================================
+# Model Architecture (Text-only mode)
+# =============================================================================
+model:
+  embedding_dim: 300
+  freeze_embeddings: false
+  
+  cnn:
+    num_filters: 128
+    kernel_sizes: [2, 3, 4, 5]
+    use_layer_norm: true
+  
+  rnn:
+    type: gru
+    hidden_size: 128
+    num_layers: 1
+    dropout: 0.3
+    use_residual: true
+  
+  attention:
+    enabled: true
+    heads: 4
+    dropout: 0.1
+  
+  classifier:
+    hidden_dims: [256, 128]
+    dropout: 0.5
+
+# =============================================================================
+# Visual Processing (NEW)
+# =============================================================================
+visual:
+  enabled: true
+  render_dpi: 150
+  max_pages: 5
+  image_size: [224, 224]
+  
+  # Feature extraction
+  extract_layout: true
+  detect_objects: true
+  
+  # Visual encoder settings
+  output_dim: 256
+  layout_input_dim: 50
+  base_filters: 32
+  dropout: 0.3
+
+# =============================================================================
+# Multimodal Fusion (NEW)
+# =============================================================================
+fusion:
+  type: gated                   # gated, concat, cross_attention
+  output_dim: 256
+  text_weight: 0.6
+  visual_weight: 0.4
+
+# =============================================================================
+# Training
+# =============================================================================
+training:
+  epochs: 100
+  batch_size: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  
+  validation_split: 0.15
+  test_split: 0.15
+  min_seq_length: 10
+  
+  # Loss settings
+  label_smoothing: 0.1
+  
+  # Multimodal loss weights (used only in multimodal mode)
+  text_aux_weight: 0.3
+  visual_aux_weight: 0.3
+  
+  # Learning rate scheduling
+  scheduler:
+    type: reduce_on_plateau
+    patience: 5
+    factor: 0.5
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 15
+    min_delta: 0.001
+    monitor: val_f1
+  
+  # Class balancing
+  balance_classes: true
+
+# =============================================================================
+# Data Augmentation
+# =============================================================================
+augmentation:
+  enabled: true
+  num_augmentations: 2
+  
+  # Text augmentation
+  synonym_probability: 0.15
+  deletion_probability: 0.10
+  swap_probability: 0.10
+  insertion_probability: 0.10
+  preserve_legal_terms: true
+  
+  # Visual augmentation (for multimodal)
+  visual_augmentation: false
+  rotation_range: 5
+  brightness_range: [0.9, 1.1]
+
+# =============================================================================
+# Classification / Inference
+# =============================================================================
+classification:
+  confidence_threshold: 0.75
+  entropy_threshold: 0.50
+  prob_gap_threshold: 0.25
+  max_logit_threshold: 2.5
+  temperature: 1.5
+  top_k_predictions: 3
+
+# =============================================================================
+# Visualization
+# =============================================================================
+visualization:
+  enabled: true
+  output_dir: visualizations/
+  plot_format: png
+  dpi: 150
+
+# =============================================================================
+# Paths
+# =============================================================================
+paths:
+  data_dir: data/
+  model_dir: models/
+  output_dir: output/
+  cache_dir: .cache/

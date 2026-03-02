@@ -1,34 +1,49 @@
-# Smart Document Classifier - Requirements
+# requirements.txt - UPDATED
 
-# Core ML
-torch>=2.0.0
-numpy>=1.24.0
-scikit-learn>=1.3.0
+# =============================================================================
+# Core Dependencies
+# =============================================================================
+torch>=1.9.0
+numpy>=1.19.0
+pandas>=1.3.0
+scikit-learn>=0.24.0
+tqdm>=4.60.0
+PyYAML>=5.4.0
 
+# =============================================================================
+# NLP Dependencies
+# =============================================================================
+nltk>=3.6.0
+gensim>=4.0.0
+Unidecode>=1.3.0
+
+# =============================================================================
 # PDF Processing
-PyMuPDF>=1.23.0
-pdfplumber>=0.10.0
-
-# OCR (for scanned documents)
+# =============================================================================
+PyMuPDF>=1.19.0
+pdfplumber>=0.6.0
 pdf2image>=1.16.0
-pytesseract>=0.3.10
+pytesseract>=0.3.8
+
+# =============================================================================
+# Image Processing (NEW - for visual features)
+# =============================================================================
 Pillow>=9.0.0
+opencv-python>=4.5.0
 
-# NLP
-nltk>=3.8.0
-gensim>=4.3.0
-unidecode>=1.3.0
+# =============================================================================
+# Visualization
+# =============================================================================
+matplotlib>=3.4.0
+seaborn>=0.11.0
+plotly>=5.0.0
 
-# Web UI
-streamlit>=1.28.0
-pandas>=2.0.0
+# =============================================================================
+# Web Interface
+# =============================================================================
+streamlit>=1.10.0
 
-# Utilities
-tqdm>=4.65.0
-PyYAML>=6.0
-psutil>=5.9.0
-
-# Note for Windows users:
-# 1. Install Tesseract OCR: https://github.com/UB-Mannheim/tesseract/wiki
-# 2. Install Poppler: https://github.com/oschwartz10612/poppler-windows/releases
-# 3. Update paths in src/pdf_processor.py or config.yaml
+# =============================================================================
+# System Monitoring
+# =============================================================================
+psutil>=5.8.0

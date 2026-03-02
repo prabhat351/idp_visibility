@@ -1,6 +1,7 @@
 # Python virtual env
 .venv/
 venv/
+exe_env/
 
 # Python cache
 __pycache__/
@@ -19,9 +20,29 @@ NT/
 T_idp/
 Testing/
 
+# Dataset folders & zip archives (large binary data — not for version control)
+NEW_Data/
+NEW_Data.zip
+NT.zip
+Testing.zip
+Classified/
+"Random Docs"/
+Random Docs/
+Umang/
+prabhat/
+poc/
+*.zip
+
+# Local launcher / build artifacts
+launcher.py
+launcher.log
+build/
+dist/
+*.egg-info/
+SmartDocClassifier.spec
+
 # Config secrets
 .env
-config.yaml
 
 # Jupyter
 .ipynb_checkpoints/
@@ -31,8 +52,3 @@ config.yaml
 Thumbs.db
 .vscode/
 .idea/
-
-# Build artifacts
-build/
-dist/
-*.egg-info/
